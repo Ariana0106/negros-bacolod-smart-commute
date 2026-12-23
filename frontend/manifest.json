@@ -1,0 +1,9 @@
+{
+  "name": "Bacolod Smart Commute",
+  "short_name": "BacolodCommute",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#0f4c81",
+  "icons": []
+}

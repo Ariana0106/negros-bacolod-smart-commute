@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Console — Negros &amp; Bacolod Smart Commute</title>
+  <style>
+    :root {
+      --bg-deep: #0d1f1e;
+      --bg-glow: #183d3a;
+      --card: #fdfcf9;
+      --ink: #162221;
+      --muted: #5c6f6d;
+      --primary: #0f524c;
+      --primary-hover: #0a3c37;
+      --accent: #e5a93c;
+      --accent-soft: #fef6e4;
+      --border: #d9e2e0;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, var(--bg-glow), var(--bg-deep) 65%);
+      color: var(--ink);
+      padding: 20px 16px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(229, 169, 60, 0.25);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: #8c5d0b;
+      border: 1px solid #f4d694;
+    }
+    .nav-links { display: flex; gap: 14px; align-items: center; }
+    .nav-link {
+      font-size: 0.85rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+    .nav-link:hover { color: #b57b12; }
+
+    h1 {
+      margin: 10px 0 4px;
+      font-size: 1.6rem;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+      color: var(--primary);
+    }
+    .sub { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin: 10px 0 5px;
+      font-size: 0.86rem;
+      color: var(--primary);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(229, 169, 60, 0.22);
+    }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+    button.primary {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), #176b63);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(15, 82, 76, 0.22);
+    }
+    button.primary:hover { background: linear-gradient(135deg, var(--primary-hover), var(--primary)); }
+
+    button.danger {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #fecaca;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    button.danger:hover { background: #fecaca; }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 8px;
+      background: var(--card);
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .status-msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      color: var(--ink);
+      display: none;
+    }
+    .hidden { display: none; }
+    .meta { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <span class="badge">Transit Operations Panel</span>
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">← Back to Commuter App</a>
+        <button id="logoutBtn" class="nav-link hidden" onclick="logout()">Sign Out</button>
+      </div>
+    </div>
+
+    <h1>Admin Console</h1>
+    <p class="sub">Manage Negros &amp; Bacolod stops, boarding guides, and live commuter alerts</p>
+
+    <!-- LOGIN VIEW -->
+    <div id="loginCard" class="card">
+      <h2>Administrator Sign In</h2>
+      <label for="username">Username</label>
+      <input id="username" type="text" placeholder="admin" autocomplete="username" />
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Enter password" autocomplete="current-password" />
+      <button class="primary" onclick="login()">Sign In to Console</button>
+      <div id="loginMsg" class="status-msg"></div>
+    </div>
+
+    <!-- DASHBOARD VIEW -->
+    <div id="dashboard" class="hidden">
+      <div class="card">
+        <h2>Live Alerts Moderation</h2>
+        <p class="meta">Review or remove outdated road condition reports.</p>
+        <div id="adminAlerts"></div>
+      </div>
+
+      <div class="card">
+        <h2>Add a New Stop / Terminal</h2>
+        <div class="row">
+          <div>
+            <label for="stopName">Stop / Landmark Name</label>
+            <input id="stopName" type="text" placeholder="e.g., Talisay City Hall" />
+          </div>
+          <div>
+            <label for="stopBrgy">Barangay / City</label>
+            <input id="stopBrgy" type="text" placeholder="e.g., Talisay City" />
+          </div>
+        </div>
+        <div class="row-3">
+          <div>
+            <label for="stopLat">Latitude</label>
+            <input id="stopLat" type="number" step="any" placeholder="10.7372" />
+          </div>
+          <div>
+            <label for="stopLng">Longitude</label>
+            <input id="stopLng" type="number" step="any" placeholder="122.9669" />
+          </div>
+          <div>
+            <label for="stopPhoto">Photo URL (optional)</label>
+            <input id="stopPhoto" type="text" placeholder="https://..." />
+          </div>
+        </div>
+        <label for="stopNote">Boarding Note</label>
+        <input id="stopNote" type="text" placeholder="Where exactly should commuters stand and wait?" />
+        <button class="primary" onclick="addStop()">Save Stop</button>
+        <div id="stopMsg" class="status-msg"></div>
+      </div>
+
+      <div class="card">
+        <h2>Saved Stops &amp; Terminals (<span id="stopCount">0</span>)</h2>
+        <div id="adminStops"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = "http://localhost:5000/api";
+    let token = localStorage.getItem("bsc_admin_token") || "";
+
+    function showMsg(id, text) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.style.display = "block";
+    }
+
+    function setLoggedIn(state) {
+      document.getElementById("loginCard").classList.toggle("hidden", state);
+      document.getElementById("dashboard").classList.toggle("hidden", !state);
+      document.getElementById("logoutBtn").classList.toggle("hidden", !state);
+      if (state) {
+        loadAdminAlerts();
+        loadAdminStops();
+      }
+    }
+
+    async function login() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      try {
+        const res = await fetch(`${API_BASE}/admin/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.token) throw new Error(data.error || "Invalid credentials");
+        token = data.token;
+        localStorage.setItem("bsc_admin_token", token);
+        setLoggedIn(true);
+      } catch (err) {
+        showMsg("loginMsg", err.message || "Could not sign in.");
+      }
+    }
+
+    function logout() {
+      token = "";
+      localStorage.removeItem("bsc_admin_token");
+      setLoggedIn(false);
+    }
+
+    async function loadAdminAlerts() {
+      const el = document.getElementById("adminAlerts");
+      try {
+        const res = await fetch(`${API_BASE}/alerts`);
+        const alerts = await res.json();
+        if (!alerts.length) {
+          el.innerHTML = `<div class="meta" style="margin-top:8px;">No active alerts right now.</div>`;
+          return;
+        }
+        el.innerHTML = alerts.map(a => `
+          <div class="item">
+            <div>
+              <span class="tag">${a.type}</span>
+              <strong> ${a.stopId?.name || "Unknown Stop"}</strong>
+              <div class="meta">${a.message}</div>
+            </div>
+            <button class="danger" onclick="deleteAlert('${a._id}')">Delete</button>
+          </div>
+        `).join("");
+      } catch {
+        el.innerHTML = `<div class="meta">Could not load alerts. Is the backend running?</div>`;
+      }
+    }
+
+    async function deleteAlert(id) {
+      try {
+        const res = await fetch(`${API_BASE}/alerts/${id}`, {
+          method: "DELETE",
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (!res.ok) throw new Error("Failed");
+        loadAdminAlerts();
+      } catch {
+        alert("Could not delete alert. Your session may have expired.");
+      }
+    }
+
+    async function loadAdminStops() {
+      const el = document.getElementById("adminStops");
+      try {
+        const res = await fetch(`${API_BASE}/data`);
+        const data = await res.json();
+        const list = data.stops || [];
+        document.getElementById("stopCount").textContent = list.length;
+        el.innerHTML = list.map(s => `
+          <div class="item">
+            <div>
+              <strong>${s.name}</strong> <span class="meta">(${s.barangay})</span>
+              <div class="meta">${s.boardingNote || "No boarding note"}</div>
+            </div>
+          </div>
+        `).join("");
+      } catch {
+        el.innerHTML = `<div class="meta">Could not load stops.</div>`;
+      }
+    }
+
+    async function addStop() {
+      const payload = {
+        name: document.getElementById("stopName").value.trim(),
+        barangay: document.getElementById("stopBrgy").value.trim(),
+        lat: parseFloat(document.getElementById("stopLat").value),
+        lng: parseFloat(document.getElementById("stopLng").value),
+        photoUrl: document.getElementById("stopPhoto").value.trim(),
+        boardingNote: document.getElementById("stopNote").value.trim()
+      };
+      if (!payload.name || !payload.barangay || isNaN(payload.lat) || isNaN(payload.lng)) {
+        return showMsg("stopMsg", "Please fill in Name, Barangay/City, Latitude, and Longitude.");
+      }
+      try {
+        const res = await fetch(`${API_BASE}/stops`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("Failed to save stop");
+        showMsg("stopMsg", `Saved "${payload.name}"!`);
+        ["stopName", "stopBrgy", "stopLat", "stopLng", "stopPhoto", "stopNote"].forEach(id => {
+          document.getElementById(id).value = "";
+        });
+        loadAdminStops();
+      } catch {
+        showMsg("stopMsg", "Could not save stop. Check that /api/stops POST exists and your token is valid.");
+      }
+    }
+
+    if (token) setLoggedIn(true);
+  </script>
+</body>
+</html>
